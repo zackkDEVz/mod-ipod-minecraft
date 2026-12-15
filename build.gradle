@@ -1,0 +1,62 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+group = 'com.zack'
+version = '1.0.0'
+archivesBaseName = 'ipodclassic'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            mods {
+                ipodclassic {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    // MP3 decoding through Java Sound. Jar-in-Jar packages these libraries in the mod.
+    jarJar('com.googlecode.soundlibs:mp3spi:1.9.5') {
+        jarJar.ranged(it, '[1.9.5,2.0)')
+    }
+    jarJar('com.googlecode.soundlibs:tritonus-share:0.3.7') {
+        jarJar.ranged(it, '[0.3.7,1.0)')
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            'Specification-Title': 'ipodclassic',
+            'Specification-Vendor': 'Zack',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.jar.archiveVersion,
+            'Implementation-Vendor': 'Zack'
+        ])
+    }
+}
+
+jar.finalizedBy('reobfJar')

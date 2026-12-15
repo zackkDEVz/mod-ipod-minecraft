@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="ipodclassic"
+version="1.0.0"
+displayName="iPod Classic"
+authors="Zack"
+description='''A functional iPod Classic-inspired music player for Minecraft 1.20.1.
+Plays local MP3 and WAV files from the player's game folder.'''
+
+[[dependencies.ipodclassic]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.ipodclassic]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
