@@ -10,7 +10,11 @@ group = 'com.zack'
 version = '1.0.0'
 archivesBaseName = 'ipodclassic'
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
 
 minecraft {
     mappings channel: 'official', version: '1.20.1'
@@ -21,19 +25,24 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'info'
+
             mods {
                 ipodclassic {
                     source sourceSets.main
                 }
             }
         }
+
         client {}
-        server { args '--nogui' }
+        server {
+            args '--nogui'
+        }
     }
 }
 
 repositories {
     mavenCentral()
+
     maven {
         url = 'https://maven.minecraftforge.net/'
     }
@@ -42,12 +51,19 @@ repositories {
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
 
+    // MP3 decoder
     jarJar('com.googlecode.soundlibs:mp3spi:1.9.5.4') {
         jarJar.ranged(it, '[1.9.5.4,)')
     }
 
-    jarJar('com.googlecode.soundlibs:tritonus-share:0.3.7') {
-        jarJar.ranged(it, '[0.3.7,1.0)')
+    // Java Sound support
+    jarJar('com.googlecode.soundlibs:tritonus-share:0.3.7.4') {
+        jarJar.ranged(it, '[0.3.7.4,)')
+    }
+
+    // MP3 decoding engine
+    jarJar('com.googlecode.soundlibs:jlayer:1.0.1.4') {
+        jarJar.ranged(it, '[1.0.1.4,)')
     }
 }
 
@@ -65,4 +81,5 @@ tasks.named('jar', Jar).configure {
 }
 
 jar.finalizedBy('reobfJar')
+
 
